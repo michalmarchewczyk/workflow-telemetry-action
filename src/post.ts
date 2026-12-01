@@ -149,11 +149,15 @@ async function run(): Promise<void> {
     if (stepTracerContent) {
       allContent = allContent.concat(stepTracerContent, '\n')
     }
-    if (stepCollectorContent) {
-      allContent = allContent.concat(stepCollectorContent, '\n')
-    }
-    if (procTracerContent) {
-      allContent = allContent.concat(procTracerContent, '\n')
+    if(stepCollectorContent || procTracerContent) {
+      allContent = allContent.concat('<details>\n<summary>Metrics</summary>\n\n')
+      if (stepCollectorContent) {
+        allContent = allContent.concat(stepCollectorContent, '\n')
+      }
+      if (procTracerContent) {
+        allContent = allContent.concat(procTracerContent, '\n')
+      }
+      allContent = allContent.concat('</details>\n')
     }
 
     await reportAll(currentJob, allContent)
