@@ -54513,7 +54513,7 @@ function run() {
                 allContent = allContent.concat(stepTracerContent, '\n');
             }
             if (stepCollectorContent || procTracerContent) {
-                allContent = allContent.concat('<details>\n<summary>Metrics</summary>\n\n');
+                allContent = allContent.concat('<details>\n<summary><h2>Metrics</h2></summary>\n\n');
                 if (stepCollectorContent) {
                     allContent = allContent.concat(stepCollectorContent, '\n');
                 }
